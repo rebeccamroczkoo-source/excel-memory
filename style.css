@@ -1,0 +1,204 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ead5ff, #f8d9ef);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #573477;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 750px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(90, 40, 120, 0.15);
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #914fc4;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+button {
+    cursor: pointer;
+}
+
+#startButton,
+#nextButton {
+    background: linear-gradient(135deg, #a65bd5, #e58acb);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#startButton:hover,
+#nextButton:hover {
+    transform: scale(1.05);
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #f5eaff;
+    padding: 12px 20px;
+    border-radius: 15px;
+    min-width: 120px;
+}
+
+.stat span {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.stat strong {
+    font-size: 21px;
+    color: #914fc4;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.card {
+    min-width: 0;
+    min-height: 100px;
+    padding: 10px 5px;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    border: 2px solid #d4a8f0;
+    color: #573477;
+}
+
+.card-hidden {
+    background: linear-gradient(135deg, #A66BD5, #D99BCF) !important;
+    border-color: #B77BCF !important;
+    color: white;
+    font-size: 25px;
+}
+
+.card[data-pair-id="0"]:not(.card-hidden) {
+    background: #DCEBFF;
+    border-color: #78A9E8;
+}
+
+.card[data-pair-id="1"]:not(.card-hidden) {
+    background: #FFE2E8;
+    border-color: #E88BA3;
+}
+
+.card[data-pair-id="2"]:not(.card-hidden) {
+    background: #DDF4E4;
+    border-color: #78BD8C;
+}
+
+.card[data-pair-id="3"]:not(.card-hidden) {
+    background: #FFF0CC;
+    border-color: #E4B85C;
+}
+
+.card[data-pair-id="4"]:not(.card-hidden) {
+    background: #EDE1FF;
+    border-color: #AC8AE0;
+}
+
+.card[data-pair-id="5"]:not(.card-hidden) {
+    background: #D9F3F3;
+    border-color: #75BDBD;
+}
+
+.card[data-pair-id="6"]:not(.card-hidden) {
+    background: #FFE8D5;
+    border-color: #E5A16C;
+}
+
+.card[data-pair-id="7"]:not(.card-hidden) {
+    background: #F5E0FA;
+    border-color: #C18AD2;
+}
+
+.card.matched {
+    opacity: 0.85;
+    cursor: default;
+}
+
+.card:hover:not(.matched) {
+    transform: scale(1.03);
+}
+
+.victory {
+    margin-top: 25px;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #f5eaff, #ffe5f3);
+    border-radius: 20px;
+    animation: aparecer 0.5s ease;
+}
+
+.victory h2 {
+    color: #914fc4;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.victory p {
+    color: #573477;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 500px) {
+    #game {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .victory h2 {
+        font-size: 24px;
+    }
+}

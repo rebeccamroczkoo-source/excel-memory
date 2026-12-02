@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Memory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Excel Memory</h1>
+        <p>Teste sua memória e divirta-se!</p>
+
+        <button id="startButton">Começar a jogar</button>
+
+        <div class="stats">
+            <div class="stat">
+                <span>Tentativas</span>
+                <strong id="attempts">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Pares encontrados</span>
+                <strong id="matches">0/8</strong>
+            </div>
+        </div>
+
+        <div id="game"></div>
+
+        <div id="victoryScreen" class="victory hidden">
+            <h2>🏆 PARABÉNS! 🏆</h2>
+            <p id="victoryMessage">
+                Você completou a fase!
+                Mandou muito bem!
+            </p>
+            <button id="nextButton">PRÓXIMA FASE ➜</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
